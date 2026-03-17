@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- Нода USB-камеры (единственная, кто открывает /dev/video0) -->
+  <node pkg="stereo_usb" type="stereo_usb_node.py" name="stereo_usb_node"
+        output="screen" respawn="true">
+    <param name="fps" value="25"/>
+    <param name="clean_interval" value="8.0"/>
+  </node>
+
+  <!-- Обработчик стерео (ректификация + disparity) -->
+  <node pkg="stereo_usb" type="trash_stereo_sbs.py" name="trash_stereo"
+        output="screen" respawn="true">
+    <param name="downscale" value="8"/>    
+    <param name="fps" value="25"/>          <!-- нужный параметр! -->
+    <param name="calibration_file" value="$(find stereo_usb)/config/stereocamera_test_calib_param.json"/>
+  </node>
+
+</launch>

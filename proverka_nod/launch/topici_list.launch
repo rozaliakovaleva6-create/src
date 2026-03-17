@@ -1,0 +1,3 @@
+<launch>
+    <node pkg="proverka_nod" type="topici_list.py" name="topici_list" output="screen"/>
+</launch>

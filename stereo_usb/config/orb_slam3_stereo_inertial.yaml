@@ -1,0 +1,61 @@
+%YAML:1.0
+
+# Общие параметры
+Camera.width: 426
+Camera.height: 240
+Camera.fps: 30.0          # подставь реальную частоту кадров
+Camera.RGB: 1             # у тебя цветные изображения
+
+# ------------------- Левый камер -------------------
+Camera1.fx: 345.127
+Camera1.fy: 343.986
+Camera1.cx: 237.385
+Camera1.cy: 127.819
+
+Camera1.k1: 0.016499916216257588
+Camera1.k2: -0.15359550683448467
+Camera1.p1: 0.00048790304955654537
+Camera1.p2: 0.007819408450113748
+Camera1.k3: 0.20682696937608228
+
+# ------------------- Правый камер ------------------
+Camera2.fx: 346.856
+Camera2.fy: 345.288
+Camera2.cx: 212.105
+Camera2.cy: 138.979
+
+Camera2.k1: -0.03753832106613385
+Camera2.k2: 0.10120864016912835
+Camera2.p1: -0.0006589917511952196
+Camera2.p2: 0.004708128877507694
+Camera2.k3: -0.02962817744111775
+
+# Базовая линия × фокусное (bf в пикселях)
+Stereo.bf: 28.44          # 345.127 * 0.0824 ≈ 28.44
+
+# ------------------- IMU (подгони под свой IMU) -------------------
+IMU.NoiseAcc: 0.01        # м/с²/√Гц   — подгони под datasheet или Allan variance
+IMU.NoiseGyr: 0.001       # рад/с/√Гц
+IMU.AccBiasSigma: 0.0002
+IMU.GyrBiasSigma: 0.00002
+IMU.Frequency: 200.0      # частота твоего IMU (обычно 100–400 Гц)
+
+# Трансформация от камеры к IMU (T_cam←imu)
+# Пока поставим identity — потом откалибруешь через kalibr или easy_handeye
+Tbc: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [1.0, 0.0, 0.0, 0.0,
+          0.0, 1.0, 0.0, 0.0,
+          0.0, 0.0, 1.0, 0.0,
+          0.0, 0.0, 0.0, 1.0]
+
+# ORB-детектор (можно чуть увеличить кол-во фич для маленького разрешения)
+ORBextractor.nFeatures: 2500
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 12
+ORBextractor.minThFAST: 7
+
+# Остальное можно оставить по умолчанию

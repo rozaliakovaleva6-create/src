@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- 
+    Launch file for peaq UMT time synchronization system
+    Launches two nodes:
+    1. time_sync_node - synchronizes time using peaq UMT
+    2. command_executor_node - executes commands at precise times
+  -->
+
+  <!-- Time synchronization parameters -->
+  <arg name="master_url" default="https://ptp.peaq.xyz" />
+  <arg name="sync_interval" default="60000" /><!-- 60 seconds in milliseconds -->
+
+  <!-- Time synchronization node -->
+  <node 
+    name="time_sync_node" 
+    pkg="peaq_time_sync" 
+    type="time_sync_node.py" 
+    output="screen"
+    required="true">
+    <param name="master_url" value="$(arg master_url)" />
+    <param name="sync_interval" value="$(arg sync_interval)" />
+  </node>
+
+  <!-- Command executor node -->
+  <node 
+    name="command_executor_node" 
+    pkg="peaq_time_sync" 
+    type="command_executor_node.py" 
+    output="screen"
+    required="false">
+    <!-- Depends on time_sync_node for synchronized time -->
+  </node>
+
+  <!-- Topic information -->
+  <param name="time_sync_topics" value="
+    /time_sync/offset_ns - Local clock offset (Int64)
+    /time_sync/synchronized_time_ns - Synchronized time in nanoseconds (UInt64)
+    /time_sync/status - Synchronization status (String)
+    /command_in_time - Commands with timestamps (peaq_time_sync/TimedCommand)
+    /command_in_time_simple - Simple command format (String: command|timestamp_ns)
+    /command_executor/status - Executor status (String)
+    /command_executor/queue_size - Command queue size (Int32)
+  " />
+
+</launch>

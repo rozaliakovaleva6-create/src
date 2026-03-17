@@ -1,0 +1,6 @@
+<launch>
+    <node pkg="proverka_nod" type="gait_data_collector.py" name="gait_data_collector" output="screen">
+        <param name="camera_topic" value="/camera/image_rect" />
+        <param name="output_dir" value="/home/pi/gait_dataset" />
+    </node>
+</launch>

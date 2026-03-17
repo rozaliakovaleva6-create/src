@@ -1,0 +1,4 @@
+roslibpy>=1.5.0
+PyQt5>=5.15.0
+requests>=2.25.0
+

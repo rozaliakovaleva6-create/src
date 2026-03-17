@@ -1,0 +1,18 @@
+<launch>
+    <!-- 1. Сплиттер — делит физическую камеру на левый/правый -->
+    <node name="stereo_splitter" pkg="stereo_usb_ros" type="stereo_splitter.py" output="screen">
+        <param name="camera_id"     value="0"/>
+        <param name="fps"           value="30"/>
+        <param name="full_width"    value="1280"/>
+        <param name="full_height"   value="480"/>
+        <param name="flip_right"    value="true"/>
+    </node>
+
+    <!-- 2. Мерджер — обратно склеивает в стандартный топик /camera/image_raw -->
+    <node name="stereo_merger" pkg="stereo_usb_ros" type="stereo_merger.py" output="screen">
+        <param name="left_topic"    value="/stereo/left/image_raw"/>
+        <param name="right_topic"   value="/stereo/right/image_raw"/>
+        <param name="merged_topic"  value="/camera/image_raw"/>
+        <param name="flip_right"    value="true"/>
+    </node>
+</launch>

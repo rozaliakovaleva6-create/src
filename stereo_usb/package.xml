@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>stereo_usb</name>
+  <version>0.0.1</version>
+  <description>ROS нода для USB-стереокамеры (side-by-side 1280x480) — захват и публикация left/right raw</description>
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>rospy</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>cv_bridge</build_depend>
+
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+</package>

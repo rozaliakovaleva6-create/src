@@ -1,0 +1,16 @@
+[Unit]
+Description=Motik neutral emotion on OLED
+After=NetworkManager.service time-sync.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=30
+KillMode=mixed
+ExecStart=/home/ubuntu/ros_ws/src/ainex_bringup/scripts/source_env.bash roslaunch motik emotions_display.launch default_emotion:=neutral
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target
+

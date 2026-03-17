@@ -1,0 +1,86 @@
+#include <Wire.h>
+#include <TinyGPS++.h>
+#include <SoftwareSerial.h>
+
+#define GPS_RX_PIN 5  // Подключи TX GPS к этому пину (Arduino RX)
+#define GPS_TX_PIN 6  // Подключи RX GPS к этому пину (Arduino TX)
+
+SoftwareSerial gpsSerial(GPS_RX_PIN, GPS_TX_PIN); // RX, TX
+
+TinyGPSPlus gps;
+
+#define HMC5883L_ADDR 0x1E
+
+void setup() {
+  Serial.begin(115200);      // USB Serial для передачи данных в ROS
+  gpsSerial.begin(9600);     // Скорость GPS (обычно 9600)
+
+  Wire.begin();
+
+  // Инициализация HMC5883L
+  Wire.beginTransmission(HMC5883L_ADDR);
+  Wire.write(0x00);          // Регист Config A
+  Wire.write(0x70);          // 8 выборок, 15 Гц
+  Wire.endTransmission();
+
+  Wire.beginTransmission(HMC5883L_ADDR);
+  Wire.write(0x01);          // Регист Config B
+  Wire.write(0xA0);          // Усиление
+  Wire.endTransmission();
+
+  Wire.beginTransmission(HMC5883L_ADDR);
+  Wire.write(0x02);          // Режим
+  Wire.write(0x00);          // Непрерывный режим
+  Wire.endTransmission();
+}
+
+void readMagnetometer(int16_t &x, int16_t &y, int16_t &z) {
+  Wire.beginTransmission(HMC5883L_ADDR);
+  Wire.write(0x03);          // Регист начала данных
+  Wire.endTransmission();
+
+  Wire.requestFrom(HMC5883L_ADDR, 6);
+  if (Wire.available() == 6) {
+    x = Wire.read() << 8 | Wire.read();
+    z = Wire.read() << 8 | Wire.read();
+    y = Wire.read() << 8 | Wire.read();
+  }
+}
+
+void loop() {
+  // Чтение GPS с SoftwareSerial
+  while (gpsSerial.available() > 0) {
+    gps.encode(gpsSerial.read());
+  }
+
+  // Если есть обновление координат GPS, отправляем
+  if (gps.location.isUpdated()) {
+    float lat = gps.location.lat();
+    float lon = gps.location.lng();
+    float alt = gps.altitude.meters();
+
+    Serial.print("GPS,");
+    Serial.print(lat, 6);
+    Serial.print(",");
+    Serial.print(lon, 6);
+    Serial.print(",");
+    Serial.print(alt, 2);
+    Serial.println();
+  }
+
+  // Чтение магнитометра
+  int16_t mx, my, mz;
+  readMagnetometer(mx, my, mz);
+
+  // Отправка данных магнитометра (в микротеслах)
+  Serial.print("MAG,");
+  Serial.print(mx * 0.92);
+  Serial.print(",");
+  Serial.print(my * 0.92);
+  Serial.print(",");
+  Serial.print(mz * 0.92);
+  Serial.println();
+
+  delay(100); // примерно 10 Гц
+}
+

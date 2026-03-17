@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!--
+  Рот с осцилограммой (02) — аудио из топика /oled_mouth/audio_path или сервиса /oled_mouth/play_audio.
+  Запуск: roslaunch ainex_bringup oled_mouth02.launch
+
+  Внимание: если работает oled_display.service (дисплей 0x3D), остановите его:
+    sudo systemctl stop oled_display.service
+-->
+<launch>
+  <node name="robot_mouth_talk_node" pkg="ainex_bringup" type="robot_mouth_talk_node02.py" output="screen"/>
+</launch>
